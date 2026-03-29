@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>LA PÚRPURA ABOGADOS | El Colegio al servicio del abogado</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-primary-fixed-variant": "#7f166f",
+            "background": "#f9f9f9",
+            "on-secondary-fixed-variant": "#742967",
+            "tertiary": "#273a00",
+            "secondary-container": "#fd9fe5",
+            "surface-tint": "#9d3389",
+            "on-secondary-container": "#7b2f6d",
+            "surface-container-high": "#e8e8e8",
+            "on-tertiary": "#ffffff",
+            "secondary": "#904180",
+            "on-surface": "#1a1c1c",
+            "on-tertiary-fixed": "#131f00",
+            "error-container": "#ffdad6",
+            "surface-dim": "#dadada",
+            "secondary-fixed": "#ffd7f0",
+            "on-error": "#ffffff",
+            "primary": "#660058",
+            "primary-fixed-dim": "#fface6",
+            "surface-bright": "#f9f9f9",
+            "on-background": "#1a1c1c",
+            "on-error-container": "#93000a",
+            "inverse-surface": "#2f3131",
+            "primary-fixed": "#ffd7f0",
+            "on-primary-fixed": "#3a0032",
+            "secondary-fixed-dim": "#fface8",
+            "inverse-primary": "#fface6",
+            "error": "#ba1a1a",
+            "on-primary": "#ffffff",
+            "surface-container": "#eeeeee",
+            "surface-container-low": "#f3f3f3",
+            "surface-variant": "#e2e2e2",
+            "outline-variant": "#d7c0cd",
+            "on-secondary-fixed": "#3a0033",
+            "tertiary-fixed": "#ccef8e",
+            "inverse-on-surface": "#f1f1f1",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#a6c76b",
+            "on-tertiary-fixed-variant": "#354e00",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed-dim": "#b1d275",
+            "primary-container": "#851c74",
+            "surface-container-highest": "#e2e2e2",
+            "outline": "#85727d",
+            "on-primary-container": "#ff9ae4",
+            "surface": "#f9f9f9",
+            "tertiary-container": "#395300",
+            "on-surface-variant": "#52424c"
+          },
+          fontFamily: {
+            "headline": ["Plus Jakarta Sans"],
+            "body": ["Work Sans"],
+            "label": ["Work Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .wolf-watermark {
+      opacity: 0.04;
+      pointer-events: none;
+    }
+    .text-gradient {
+      background: linear-gradient(135deg, #660058 0%, #851c74 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .bg-gradient-primary {
+      background: linear-gradient(135deg, #660058 0%, #851c74 100%);
+    }
+    /* Estilos para checkboxes personalizados */
+    .checkbox-colegio {
+      position: relative;
+      padding-left: 2rem;
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .checkbox-colegio input {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+      height: 0;
+      width: 0;
+    }
+    .checkmark {
+      position: absolute;
+      left: 0;
+      height: 1.25rem;
+      width: 1.25rem;
+      background-color: #f3f3f3;
+      border: 2px solid #d7c0cd;
+      border-radius: 0.125rem;
+      transition: all 0.2s ease;
+    }
+    .checkbox-colegio:hover input ~ .checkmark {
+      border-color: #660058;
+    }
+    .checkbox-colegio input:checked ~ .checkmark {
+      background-color: #660058;
+      border-color: #660058;
+    }
+    .checkmark:after {
+      content: "";
+      position: absolute;
+      display: none;
+      left: 0.35rem;
+      top: 0.1rem;
+      width: 0.3rem;
+      height: 0.6rem;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+    .checkbox-colegio input:checked ~ .checkmark:after {
+      display: block;
+    }
+    .colegios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0.75rem;
+      max-height: 200px;
+      overflow-y: auto;
+      padding: 0.5rem;
+      border: 1px solid #d7c0cd;
+      border-radius: 0.25rem;
+      background: #fff;
+    }
+    .colegios-grid::-webkit-scrollbar {
+      width: 6px;
+    }
+    .colegios-grid::-webkit-scrollbar-track {
+      background: #f3f3f3;
+      border-radius: 3px;
+    }
+    .colegios-grid::-webkit-scrollbar-thumb {
+      background: #85727d;
+      border-radius: 3px;
+    }
+    .loading {
+      display: none;
+      text-align: center;
+      padding: 1rem;
+    }
+    .loading.active {
+      display: block;
+    }
+    .spinner {
+      width: 24px;
+      height: 24px;
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #660058;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 0.5rem;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+  <style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
+<main>
+<!-- Hero Section -->
+<section class="relative pt-20 pb-20 md:pt-40 md:pb-40 overflow-hidden bg-primary-container" id="inicio">
+  <div class="absolute inset-0 wolf-watermark flex items-center justify-center translate-x-1/4 -translate-y-1/4">
+    <span class="material-symbols-outlined text-[40rem]" data-icon="pets">pets</span>
+  </div>
+  <div class="max-w-7xl mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <div>
+      <span class="inline-block bg-white/10 text-white px-4 py-1 rounded-full text-[0.6875rem] font-bold tracking-[0.2em] uppercase mb-6">El Cambio es Ahora</span>
+      <h1 class="text-white font-headline font-extrabold text-5xl md:text-7xl leading-[1.1] tracking-tighter mb-8">
+        LA PÚRPURA <br/> ABOGADOS
+      </h1>
+      <p class="text-on-primary-container font-medium text-xl md:text-2xl max-w-xl mb-10 leading-relaxed">
+        Menos costo. Más ejercicio. Un colegio al servicio del abogado.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a class="bg-white text-[#851C74] px-8 py-4 rounded-md font-bold text-base tracking-widest uppercase text-center hover:bg-surface-container-lowest transition-colors active:scale-95 duration-200" href="#sumate">
+          SUMATE AHORA
+        </a>
+        <a class="border border-white/30 text-white px-8 py-4 rounded-md font-bold text-base tracking-widest uppercase text-center hover:bg-white/5 transition-colors" href="#propuestas">
+          VER PROPUESTAS
+        </a>
+      </div>
+    </div>
+    <div class="hidden lg:flex justify-center items-center">
+      <div class="relative w-full aspect-square max-w-md">
+        <div class="absolute inset-0 bg-white/5 rounded-full blur-3xl"></div>
+        <img alt="Justice scale" class="w-full h-full object-cover rounded-2xl shadow-2xl mix-blend-overlay opacity-80" data-alt="Modern close-up of brass justice scales on a dark textured background with dramatic purple lighting accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMz7VvEbAEye82E0J2I_N6VVFljSAE_1z8cinyZrerumScl_cn7CIu7A8tRRDg5zyzT6dMD-gUxdQE_IlzL1G1hXexAkDOwOU-P79Vv1vg0vhsftkZXMkBgofTlpmnKUCppj9QtCKUgAPWd-8RHVKcBUOz7X18Dcr0jcHn6D64ZvC-TPm3qTL2Q1qgsxQui0yZM5htWmt3AFj2x2uMwOZ12R0UF-Brb-plejG6oseGj5vdN3V4sz6Xhwu-wfga_CnD-57zziXkEUk"/>
+        <div class="absolute -bottom-6 -right-6 bg-white p-8 rounded-xl shadow-2xl">
+          <span class="material-symbols-outlined text-primary text-5xl" data-icon="verified_user" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Problem Section -->
+<section class="py-24 bg-surface-container-lowest relative">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex flex-col lg:flex-row gap-16 items-start">
+      <div class="lg:w-1/3">
+        <h2 class="font-headline font-extrabold text-4xl text-on-surface leading-tight tracking-tight uppercase">
+          La realidad <br/>del profesional
+        </h2>
+      </div>
+      <div class="lg:w-2/3 space-y-12">
+        <div class="border-l-4 border-primary pl-8 py-2">
+          <p class="font-headline font-bold text-2xl md:text-3xl text-on-surface mb-4">"Hoy el colegio te cobra, pero no te defiende."</p>
+          <p class="text-on-surface-variant text-lg">Aportamos mes a mes a una estructura que nos ignora en el momento de la verdad.</p>
+        </div>
+        <div class="border-l-4 border-outline-variant pl-8 py-2">
+          <p class="font-headline font-bold text-2xl md:text-3xl text-on-surface mb-4">"Ejercer es cada vez más difícil."</p>
+          <p class="text-on-surface-variant text-lg">Burocracia, trabas sistémicas y falta de soporte digital real.</p>
+        </div>
+        <div class="border-l-4 border-outline-variant pl-8 py-2">
+          <p class="font-headline font-bold text-2xl md:text-3xl text-on-surface mb-4">"Los jóvenes no tienen oportunidades reales."</p>
+          <p class="text-on-surface-variant text-lg">El sistema expulsa a los nuevos profesionales en lugar de integrarlos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Proposals -->
+<section class="py-24 bg-surface-container" id="propuestas">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-20">
+      <span class="text-primary font-bold text-[0.6875rem] tracking-[0.2em] uppercase">Nuestro Compromiso</span>
+      <h2 class="font-headline font-extrabold text-4xl md:text-5xl text-on-surface mt-4">PROPUESTAS PARA EL CAMBIO</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+      <!-- Alivio Económico -->
+      <div class="md:col-span-8 bg-white p-10 rounded-xl shadow-sm hover:shadow-md transition-shadow group">
+        <div class="flex flex-col md:flex-row gap-8">
+          <div class="bg-primary-fixed w-16 h-16 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-primary text-3xl" data-icon="payments">payments</span>
+          </div>
+          <div>
+            <h3 class="font-headline font-bold text-2xl mb-4">Alivio económico</h3>
+            <ul class="space-y-4">
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-primary text-sm mt-1" data-icon="check_circle">check_circle</span>
+                <span class="text-on-surface-variant">Eliminación de deudas históricas mediante planes reales.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-primary text-sm mt-1" data-icon="check_circle">check_circle</span>
+                <span class="text-on-surface-variant">Matrícula más baja: acorde a la capacidad de ejercicio.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-primary text-sm mt-1" data-icon="check_circle">check_circle</span>
+                <span class="text-on-surface-variant">Seguro de responsabilidad civil profesional incluido en la cuota.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- Jóvenes Abogados -->
+      <div class="md:col-span-4 bg-primary-container p-10 rounded-xl shadow-sm text-white overflow-hidden relative">
+        <span class="material-symbols-outlined absolute -right-4 -bottom-4 text-9xl opacity-10" data-icon="school">school</span>
+        <div class="relative z-10">
+          <h3 class="font-headline font-bold text-2xl mb-6">Jóvenes abogados</h3>
+          <div class="space-y-6">
+            <div>
+              <p class="font-bold uppercase text-[10px] tracking-widest opacity-70 mb-1">MATRÍCULA</p>
+              <p class="font-semibold">Bonificación total el primer año y reducida el segundo.</p>
+            </div>
+            <div>
+              <p class="font-bold uppercase text-[10px] tracking-widest opacity-70 mb-1">EXPERIENCIA</p>
+              <p class="font-semibold">Red de mentoría y programa de pasantías pagas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Defensa Profesional -->
+      <div class="md:col-span-4 bg-white p-10 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+        <span class="material-symbols-outlined text-[#851C74] text-4xl mb-6" data-icon="gavel">gavel</span>
+        <h3 class="font-headline font-bold text-2xl mb-4">Defensa profesional</h3>
+        <p class="text-on-surface-variant mb-6">Acción gremial directa contra los abusos judiciales y defensa irrestricta de los honorarios mínimos.</p>
+        <div class="bg-surface-container-low p-4 rounded-lg">
+          <p class="text-sm font-bold italic">"Tus honorarios son carácter alimentario. No se negocian."</p>
+        </div>
+      </div>
+      <!-- Trabajo -->
+      <div class="md:col-span-4 bg-white p-10 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+        <span class="material-symbols-outlined text-[#851C74] text-4xl mb-6" data-icon="work">work</span>
+        <h3 class="font-headline font-bold text-2xl mb-4">Trabajo Real</h3>
+        <p class="text-on-surface-variant mb-6">Bolsa de trabajo exclusiva y sistema de derivación de clientes centralizado.</p>
+        <hr class="border-outline-variant/30 mb-6"/>
+        <p class="text-on-surface-variant font-medium">Plataforma digital de conexión directa profesional-cliente.</p>
+      </div>
+      <!-- Tecnología -->
+      <div class="md:col-span-4 bg-secondary p-10 rounded-xl shadow-sm text-white flex flex-col justify-between">
+        <div>
+          <span class="material-symbols-outlined text-4xl mb-6" data-icon="smart_toy">smart_toy</span>
+          <h3 class="font-headline font-bold text-2xl mb-4">Tecnología e IA</h3>
+          <p class="opacity-90">Colegio 100% digital. Implementación de IA aplicada para acelerar procesos y consultas legales.</p>
+        </div>
+        <div class="mt-8 pt-6 border-t border-white/20">
+          <span class="font-bold text-xs uppercase tracking-widest">Future Ready</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Differential Section -->
+<section class="py-32 bg-surface-container-lowest">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="bg-primary-container rounded-2xl overflow-hidden flex flex-col lg:flex-row items-stretch shadow-2xl">
+      <div class="lg:w-1/2 p-12 md:p-20 flex flex-col justify-center">
+        <span class="text-on-primary-container font-bold text-[0.6875rem] tracking-[0.2em] uppercase mb-6">Nuestro Diferencial</span>
+        <h2 class="text-white font-headline font-extrabold text-4xl md:text-5xl leading-tight mb-8">
+          "No venimos a administrar lo mismo. Venimos a cambiarlo."
+        </h2>
+        <div class="w-20 h-1 bg-white/30 mb-8"></div>
+        <p class="text-on-primary-container text-xl leading-relaxed">
+          Somos abogados que padecen el sistema todos los días. La Púrpura no es una lista política más, es la respuesta organizada ante el abandono institucional.
+        </p>
+      </div>
+      <div class="lg:w-1/2 bg-[#5E1453] relative flex items-center justify-center p-12 overflow-hidden">
+        <div class="absolute inset-0 wolf-watermark flex items-center justify-center opacity-10">
+          <span class="material-symbols-outlined text-[30rem]" data-icon="pets">pets</span>
+        </div>
+        <div class="relative z-10 text-center">
+          <span class="material-symbols-outlined text-white text-[120px] mb-8" data-icon="token" style="font-variation-settings: 'FILL' 1;">token</span>
+          <p class="text-white font-bold tracking-widest text-lg uppercase">La Púrpura</p>
+          <p class="text-white/60 text-sm mt-2">La fuerza del abogado independiente</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Form Section -->
+<section class="py-24 bg-surface" id="sumate">
+  <div class="max-w-4xl mx-auto px-6">
+    <div class="bg-white p-8 md:p-16 rounded-xl shadow-xl">
+      <div class="text-center mb-12">
+        <h2 class="font-headline font-extrabold text-3xl md:text-4xl text-on-surface uppercase mb-4">SUMATE A LA PÚRPURA</h2>
+        <p class="text-on-surface-variant text-lg">Dejanos tus datos para participar activamente del cambio que necesitamos.</p>
+      </div>
+      <form id="contactForm" action="https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="space-y-2">
+          <label class="font-bold text-[10px] uppercase tracking-widest text-on-surface-variant ml-1">Nombre</label>
+          <input name="nombre" class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-1 py-3 transition-colors outline-none text-on-surface" placeholder="Tu nombre" type="text" required/>
+        </div>
+        <div class="space-y-2">
+          <label class="font-bold text-[10px] uppercase tracking-widest text-on-surface-variant ml-1">Apellido</label>
+          <input name="apellido" class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-1 py-3 transition-colors outline-none text-on-surface" placeholder="Tu apellido" type="text" required/>
+        </div>
+        <div class="space-y-2">
+          <label class="font-bold text-[10px] uppercase tracking-widest text-on-surface-variant ml-1">Localidad</label>
+          <input name="localidad" class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-1 py-3 transition-colors outline-none text-on-surface" placeholder="Ej: La Plata" type="text" required/>
+        </div>
+        <div class="space-y-2 md:col-span-2">
+          <label class="font-bold text-[10px] uppercase tracking-widest text-on-surface-variant ml-1 mb-2 block">Colegio Departamental (seleccioná todos los que correspondan)</label>
+          <div class="colegios-grid">
+            <label class="checkbox-colegio">
+              <input type="checkbox" name="colegio" value="Azul">
+              <span class="checkmark"></span>
+              <span class="text-on-surface text-sm">Azul</span>
+            </label>
+            <label class="checkbox-colegio">
+              <input type="checkbox" name="colegio" value="Bahía Blanca">
+              <span class="checkmark"></span>
+              <span class="text-on-surface text-sm">Bahía Blanca</span>
+            </label>
+            <label class="checkbox-colegio">
+              <input type="checkbox" name="colegio" value="Dolores">
+              <span class="checkmark"></span>
+              <span class="text-on-surface text-sm">Dolores</span>
+            </label>
+            <label class="checkbox-colegio">
+              <input type="checkbox" name="colegio" value="Junín">
+              <span class="checkmark"></span>
+              <span class="text-on-surface text-sm">Junín</span>
+            </label>
+            <label class="checkbox-colegio">
+              <input type="checkbox" name="colegio" value="La Matanza">
+              <span class="checkmark"></span>
+              <span class="text-on-surface text-sm">La Matanza</span>
+            </label>
+            <label class="checkbox-colegio">
+              <input type="checkbox" name="colegio" value="La Plata">
+              <span class="checkmark"></span>
+              <span class="text-on-surface text-sm">La Plata</span>
+            </label>
+            <label class="checkbox-colegio">
+              <input type="checkbox" name="colegio" value="Lomas de Zamora">
+              <span class="checkmark"></span>
+              <span class="text-on-surface text-sm">Lomas de Zamora</span>
+            </label>
+            <label class="checkbox-colegio">
+              <input type="checkbox" name="colegio" value="Mar del Plata">
+              <span class="checkmark"></span>
+              <span class="text-on-surface text-sm">Mar del Plata</span>
+            </label>
+            <label class="checkbox-colegio">
+              <input type="checkbox" name="colegio" value="Mercedes">
+              <span class="checkmark"></span>
+              <span class="text-on-surface text-sm">Mercedes</span>
+            </label>
+            <label class="checkbox-colegio">
+              <input type="checkbox" name="colegio" value="Moreno-General Rodríguez">
+              <span class="checkmark"></span>
+              <span class="text-on-surface text-sm">Moreno-General Rodríguez</span>
+            </label>
+            <label class="checkbox-colegio">
+              <input type="checkbox" name="colegio" value="Morón">
+              <span class="checkmark"></span>
+              <span class="text-on-surface text-sm">Morón</span>
+            </label>
+            <label class="checkbox-colegio">
+              <input type="checkbox" name="colegio" value="Necochea">
+              <span class="checkmark"></span>
+              <span class="text-on-surface text-sm">Necochea</span>
+            </label>
+            <label class="checkbox-colegio">
+              <input type="checkbox" name="colegio" value="Pergamino">
+              <span class="checkmark"></span>
+              <span class="text-on-surface text-sm">Pergamino</span>
+            </label>
+            <label class="checkbox-colegio">
+              <input type="checkbox" name="colegio" value="Quilmes">
+              <span class="checkmark"></span>
+              <span class="text-on-surface text-sm">Quilmes</span>
+            </label>
+            <label class="checkbox-colegio">
+              <input type="checkbox" name="colegio" value="San Isidro">
+              <span class="checkmark"></span>
+              <span class="text-on-surface text-sm">San Isidro</span>
+            </label>
+            <label class="checkbox-colegio">
+              <input type="checkbox" name="colegio" value="San Martín">
+              <span class="checkmark"></span>
+              <span class="text-on-surface text-sm">San Martín</span>
+            </label>
+            <label class="checkbox-colegio">
+              <input type="checkbox" name="colegio" value="San Nicolás de los Arroyos">
+              <span class="checkmark"></span>
+              <span class="text-on-surface text-sm">San Nicolás de los Arroyos</span>
+            </label>
+            <label class="checkbox-colegio">
+              <input type="checkbox" name="colegio" value="Trenque Lauquen">
+              <span class="checkmark"></span>
+              <span class="text-on-surface text-sm">Trenque Lauquen</span>
+            </label>
+            <label class="checkbox-colegio">
+              <input type="checkbox" name="colegio" value="Zárate-Campana">
+              <span class="checkmark"></span>
+              <span class="text-on-surface text-sm">Zárate-Campana</span>
+            </label>
+            <label class="checkbox-colegio">
+              <input type="checkbox" name="colegio" value="CABA - Colegio Público de Abogados de la Capital Federal">
+              <span class="checkmark"></span>
+              <span class="text-on-surface text-sm">CABA - CPACF</span>
+            </label>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <label class="font-bold text-[10px] uppercase tracking-widest text-on-surface-variant ml-1">Teléfono</label>
+          <input name="telefono" class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-1 py-3 transition-colors outline-none text-on-surface" placeholder="+54 9 11 ..." type="tel" required/>
+        </div>
+        <div class="space-y-2">
+          <label class="font-bold text-[10px] uppercase tracking-widest text-on-surface-variant ml-1">Email</label>
+          <input name="email" class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-1 py-3 transition-colors outline-none text-on-surface" placeholder="email@ejemplo.com" type="email" required/>
+        </div>
+        <div class="md:col-span-2 space-y-2">
+          <label class="font-bold text-[10px] uppercase tracking-widest text-on-surface-variant ml-1">Sugerencias o Comentarios</label>
+          <textarea name="comentarios" class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-1 py-3 transition-colors outline-none text-on-surface resize-none" placeholder="¿Qué cambiarías hoy mismo?" rows="3"></textarea>
+        </div>
+        <div class="md:col-span-2 flex justify-center">
+          <div class="g-recaptcha" data-sitekey="TU_SITE_KEY_AQUI" data-callback="onRecaptchaVerified"></div>
+        </div>
+        <div class="md:col-span-2 pt-6">
+          <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p class="text-on-surface-variant text-sm">Enviando datos...</p>
+          </div>
+          <button id="submitBtn" class="w-full bg-gradient-primary text-white py-5 rounded-md font-bold text-lg tracking-widest uppercase hover:opacity-90 active:scale-95 duration-200 disabled:opacity-50 disabled:cursor-not-allowed" type="submit" disabled>
+            ENVIAR DATOS
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="py-24 bg-surface-container-high relative overflow-hidden">
+  <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+    <h2 class="font-headline font-extrabold text-4xl md:text-5xl text-on-surface mb-8 leading-tight">
+      Si no cambiamos el colegio, <br/> nada cambia.
+    </h2>
+    <a class="inline-block bg-primary text-white px-12 py-5 rounded-md font-bold text-lg tracking-widest uppercase hover:bg-on-primary-fixed-variant transition-colors active:scale-95 duration-200" href="#sumate">
+      QUIERO PARTICIPAR
+    </a>
+  </div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-[#5E1453] w-full py-12 px-8 flex flex-col items-center gap-6 text-center">
+  <div class="font-headline font-extrabold text-white text-xl tracking-tighter uppercase">LA PÚRPURA ABOGADOS</div>
+  <p class="text-white/60 font-['Plus_Jakarta_Sans'] text-[0.6875rem] tracking-[0.1em] uppercase max-w-2xl leading-relaxed">
+    © 2024 LA PÚRPURA ABOGADOS. EL COLEGIO AL SERVICIO DEL ABOGADO.
+  </p>
+  <div class="flex gap-8 mt-4">
+    <a class="text-white/60 hover:text-white transition-colors text-[0.6875rem] font-bold uppercase tracking-widest" href="#">Privacidad</a>
+    <a class="text-white/60 hover:text-white transition-colors text-[0.6875rem] font-bold uppercase tracking-widest" href="#">Términos</a>
+    <a class="text-white/60 hover:text-white transition-colors text-[0.6875rem] font-bold uppercase tracking-widest" href="#">Contacto</a>
+  </div>
+</footer>
+
+<!-- Success Modal -->
+<div class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-on-surface/40 backdrop-blur-sm px-6" id="success-modal">
+  <div class="bg-white p-8 md:p-12 rounded-xl max-w-md w-full text-center shadow-2xl">
+    <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+      <span class="material-symbols-outlined text-4xl" data-icon="check" style="font-variation-settings: 'wght' 700;">check</span>
+    </div>
+    <h3 class="font-headline font-extrabold text-2xl text-on-surface mb-4">¡GRACIAS POR SUMARTE!</h3>
+    <p class="text-on-surface-variant mb-8">Tus datos fueron enviados correctamente. Nos vamos a estar contactando a la brevedad.</p>
+    <button id="closeModal" class="w-full bg-primary text-white py-4 rounded-md font-bold text-base tracking-widest uppercase hover:opacity-90 active:scale-95 duration-200">
+      CERRAR
+    </button>
+  </div>
+</div>
+
+<!-- Error Modal -->
+<div class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-on-surface/40 backdrop-blur-sm px-6" id="error-modal">
+  <div class="bg-white p-8 md:p-12 rounded-xl max-w-md w-full text-center shadow-2xl">
+    <div class="w-20 h-20 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto mb-6">
+      <span class="material-symbols-outlined text-4xl" data-icon="error" style="font-variation-settings: 'wght' 700;">error</span>
+    </div>
+    <h3 class="font-headline font-extrabold text-2xl text-on-surface mb-4">ERROR EN EL ENVÍO</h3>
+    <p id="errorMessage" class="text-on-surface-variant mb-8">Ha ocurrido un error al enviar tus datos. Por favor, intentá nuevamente.</p>
+    <button id="closeErrorModal" class="w-full bg-primary text-white py-4 rounded-md font-bold text-base tracking-widest uppercase hover:opacity-90 active:scale-95 duration-200">
+      INTENTAR DE NUEVO
+    </button>
+  </div>
+</div>
+
+<script>
+  // Variables globales
+  let recaptchaVerified = false;
+  const form = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const loading = document.getElementById('loading');
+  const successModal = document.getElementById('success-modal');
+  const errorModal = document.getElementById('error-modal');
+  const closeModal = document.getElementById('closeModal');
+  const closeErrorModal = document.getElementById('closeErrorModal');
+  const errorMessage = document.getElementById('errorMessage');
+
+  // Callback de reCAPTCHA
+  function onRecaptchaVerified(token) {
+    recaptchaVerified = true;
+    submitBtn.disabled = false;
+  }
+
+  // Manejo del envío del formulario
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    // Validar reCAPTCHA
+    if (!recaptchaVerified) {
+      alert('Por favor, completá la verificación de seguridad.');
+      return;
+    }
+
+    // Validar que al menos un colegio esté seleccionado
+    const colegiosSeleccionados = form.querySelectorAll('input[name="colegio"]:checked');
+    if (colegiosSeleccionados.length === 0) {
+      alert('Por favor, seleccioná al menos un colegio departamental.');
+      return;
+    }
+
+    // Mostrar loading y deshabilitar botón
+    loading.classList.add('active');
+    submitBtn.disabled = true;
+
+    try {
+      // Preparar datos del formulario
+      const formData = new FormData(form);
+      
+      // Procesar checkboxes de colegios (múltiples valores)
+      const colegiosArray = [];
+      form.querySelectorAll('input[name="colegio"]:checked').forEach(checkbox => {
+        colegiosArray.push(checkbox.value);
+      });
+      formData.delete('colegio');
+      formData.append('colegio', colegiosArray.join(', '));
+      
+      // Agregar timestamp
+      formData.append('fecha_envio', new Date().toISOString());
+
+      // Enviar a Google Apps Script
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: formData,
+        mode: 'no-cors' // Importante para Google Apps Script
+      });
+
+      // Mostrar modal de éxito
+      showSuccessModal();
+      
+      // Resetear formulario
+      form.reset();
+      grecaptcha.reset();
+      recaptchaVerified = false;
+      submitBtn.disabled = true;
+      
+    } catch (error) {
+      console.error('Error:', error);
+      showErrorModal('Hubo un problema de conexión. Verificá tu internet e intentá nuevamente.');
+    } finally {
+      loading.classList.remove('active');
+    }
+  });
+
+  // Funciones para modales
+  function showSuccessModal() {
+    successModal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function showErrorModal(message) {
+    errorMessage.textContent = message;
+    errorModal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function hideModal(modal) {
+    modal.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  // Event listeners para modales
+  closeModal.addEventListener('click', () => hideModal(successModal));
+  closeErrorModal.addEventListener('click', () => hideModal(errorModal));
+  
+  // Cerrar modal al hacer clic fuera
+  [successModal, errorModal].forEach(modal => {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        hideModal(modal);
+      }
+    });
+  });
+
+  // Prevenir envío con Enter en campos de texto (opcional)
+  form.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], textarea').forEach(input => {
+    input.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+      }
+    });
+  });
+</script>
+</body>
+</html>
